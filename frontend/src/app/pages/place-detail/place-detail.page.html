@@ -1,0 +1,69 @@
+<section class="detail">
+  <button type="button" class="back" (click)="back()">← назад</button>
+
+  @if (loading()) {
+    <p class="muted">Тягну деталі...</p>
+  }
+
+  @if (error()) {
+    <p class="banner banner--bad">{{ error() }}</p>
+  }
+
+  @if (place(); as place) {
+    <div class="layout">
+      <div class="gallery">
+        <div class="gallery__main">
+          @if (photoSrc(activePhoto()); as src) {
+            <img [src]="src" [alt]="place.name" referrerpolicy="no-referrer" />
+          } @else {
+            <div class="gallery__empty">Немає фото</div>
+          }
+        </div>
+        @if (place.photos.length > 1) {
+          <div class="thumbs">
+            @for (photo of place.photos; track photo) {
+              <button type="button" class="thumbs__item" [class.is-on]="photo === activePhoto()" (click)="activePhoto.set(photo)">
+                <img [src]="photoSrc(photo)!" alt="" referrerpolicy="no-referrer" />
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="info">
+        <p class="cat">{{ place.category }}</p>
+        <h1>{{ place.name }}</h1>
+        <app-rating [value]="place.rating" />
+        <p class="addr">{{ place.address }}</p>
+
+        <div class="actions">
+          <button type="button" class="btn" [class.btn--ghost]="saved()" (click)="toggle()">
+            {{ saved() ? 'Прибрати зі списку' : 'Додати в список' }}
+          </button>
+          @if (place.osmUrl) {
+            <a class="btn btn--ghost" [href]="place.osmUrl" target="_blank" rel="noreferrer">На мапі</a>
+          }
+          @if (place.website && place.website !== place.wikiUrl) {
+            <a class="btn btn--ghost" [href]="place.website" target="_blank" rel="noreferrer">Сайт</a>
+          }
+          @if (place.wikiUrl) {
+            <a class="btn btn--ghost" [href]="place.wikiUrl" target="_blank" rel="noreferrer">Wikipedia</a>
+          }
+        </div>
+
+        <section class="tips">
+          <h2>Поради і нотатки</h2>
+          @if (place.tips.length === 0) {
+            <p class="muted">Для цього місця поки немає нотаток.</p>
+          }
+          @for (tip of place.tips; track tip.text) {
+            <blockquote>
+              <p>{{ tip.text }}</p>
+              <footer>{{ tip.source }}</footer>
+            </blockquote>
+          }
+        </section>
+      </div>
+    </div>
+  }
+</section>

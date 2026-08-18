@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  --paper: #f3eee6;
+  --paper-2: #e8e0d2;
+  --ink: #241c16;
+  --ink-soft: #5b534b;
+  --muted: #7c7368;
+  --pine: #3d5c4a;
+  --clay: #b85c38;
+  --line: #d9d0c3;
+  --font: 'Manrope', 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', 'Times New Roman', serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top right, rgb(184 92 56 / 8%), transparent 28%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  border: 1px solid var(--pine);
+  border-radius: 12px;
+  background: var(--pine);
+  color: #f6efe4;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--pine);
+}
+
+.banner {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+.banner--bad {
+  background: #f3e1d8;
+  color: #7a2e18;
+}
+
+.status,
+.empty {
+  margin: 0;
+}

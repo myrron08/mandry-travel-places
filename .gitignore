@@ -1,0 +1,9 @@
+node_modules
+dist
+.angular
+.cursor
+.env
+.DS_Store
+*.log
+coverage
+.idea

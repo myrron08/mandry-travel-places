@@ -1,0 +1,23 @@
+<header class="head">
+  <a routerLink="/search" class="brand">
+    <span class="brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="28" height="28">
+        <path d="M16 3.2c-4.8 0-8.7 3.8-8.7 8.6 0 6.4 8.7 16.8 8.7 16.8s8.7-10.4 8.7-16.8c0-4.8-3.9-8.6-8.7-8.6zm0 11.6a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+      </svg>
+    </span>
+    <span class="brand__text">
+      <strong>Мандри</strong>
+      <small>куди б з'їздити</small>
+    </span>
+  </a>
+
+  <nav class="nav">
+    <a routerLink="/search" routerLinkActive="is-on">Пошук</a>
+    <a routerLink="/wishlist" routerLinkActive="is-on">
+      Хочу відвідати
+      @if (wishlist.count() > 0) {
+        <span class="count">{{ wishlist.count() }}</span>
+      }
+    </a>
+  </nav>
+</header>

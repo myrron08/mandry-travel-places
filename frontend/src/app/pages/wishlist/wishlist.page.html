@@ -1,0 +1,20 @@
+<section class="wish">
+  <div class="wish__intro">
+    <p class="eyebrow">wishlist</p>
+    <h1>Хочу відвідати</h1>
+    <p>Список тільки в цьому браузері. Після рефреша лишається, на сервер не їде.</p>
+  </div>
+
+  @if (wishlist.count() === 0) {
+    <div class="hollow">
+      <p>Поки порожньо. Знайди місце на пошуку і натисни сердечко — щоб потім не згадувати «а як воно називалось».</p>
+      <a routerLink="/search" class="btn">До пошуку</a>
+    </div>
+  } @else {
+    <div class="grid">
+      @for (place of wishlist.items(); track place.id) {
+        <app-place-card [place]="place" [compact]="true" />
+      }
+    </div>
+  }
+</section>

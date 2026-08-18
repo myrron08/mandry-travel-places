@@ -1,0 +1,59 @@
+<section class="search">
+  <div class="intro">
+    <p class="eyebrow">трекер місць для подорожей</p>
+    <h1>Збери список місць, куди реально хочеться доїхати</h1>
+    <p class="lead">
+      Шукаєш за містом або біля себе, кидаєш цікаве в список.
+      Він лишається в цьому браузері після рефреша.
+    </p>
+  </div>
+
+  <form class="panel" [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Місто
+      <input formControlName="city" type="text" placeholder="Львів, Київ, Краків..." autocomplete="address-level2" />
+    </label>
+    <label>
+      Що шукаємо
+      <input formControlName="query" type="text" placeholder="музеї, замок, кав'ярня... можна порожнім" />
+    </label>
+    <div class="panel__actions">
+      <button class="btn" type="submit" [disabled]="loading()">Шукати</button>
+      @if (geoSupported) {
+        <button class="btn btn--ghost" type="button" [disabled]="locating()" (click)="nearMe()">
+          {{ locating() ? 'Шукаю де ти...' : 'Біля мене' }}
+        </button>
+      }
+    </div>
+  </form>
+
+  @if (error()) {
+    <p class="banner banner--bad">{{ error() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="status">Дивлюсь, що там цікавого...</p>
+  }
+
+  @if (result(); as data) {
+    <div class="result-head">
+      <h2>
+        {{ data.results.length ? data.results.length + ' місць' : 'Нічого не випало' }}
+        <span> · {{ data.locationLabel }}</span>
+      </h2>
+      @if (cacheNote(); as note) {
+        <p class="cache">{{ note }}</p>
+      }
+    </div>
+
+    @if (data.results.length === 0) {
+      <p class="empty">Поруч нічого не знайшов. Спробуй інше слово або інше місто.</p>
+    }
+
+    <div class="grid">
+      @for (place of data.results; track place.id) {
+        <app-place-card [place]="place" />
+      }
+    </div>
+  }
+</section>
